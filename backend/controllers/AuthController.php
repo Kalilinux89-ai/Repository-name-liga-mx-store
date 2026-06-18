@@ -26,7 +26,7 @@ function register_user(): void
         fail('El correo ya está registrado', 409);
     }
 
-    $stmt = db()->prepare('INSERT INTO usuarios (nombre, email, password, telefono, direccion, rol) VALUES (?, ?, ?, ?, ?, "cliente")');
+    $stmt = db()->prepare("INSERT INTO usuarios (nombre, email, password, telefono, direccion, rol) VALUES (?, ?, ?, ?, ?, 'cliente')");
     try {
         $stmt->execute([
             $data['nombre'],
