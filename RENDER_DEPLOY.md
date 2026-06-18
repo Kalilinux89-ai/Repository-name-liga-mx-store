@@ -11,7 +11,7 @@ Render no debe ejecutar la base de datos dentro del backend. Usa una base MySQL 
 
 Render asignara URLs cuando crees los servicios. Normalmente quedan asi:
 
-- Frontend: `https://liga-mx-store-frontend.onrender.com`
+- Frontend: `https://repository-name-liga-mx-store.onrender.com`
 - Backend: `https://liga-mx-store-backend.onrender.com`
 
 Si eliges otros nombres en Render, usa las URLs que Render muestre en cada servicio.
@@ -70,7 +70,7 @@ DB_USER=usuario_mysql
 DB_PASS=password_mysql
 JWT_SECRET=un_secreto_largo_y_aleatorio
 STRIPE_SECRET_KEY=
-FRONTEND_URL=https://liga-mx-store-frontend.onrender.com
+FRONTEND_URL=https://repository-name-liga-mx-store.onrender.com
 ```
 
 Tambien puedes usar `DATABASE_URL` en lugar de las cinco variables `DB_*`:

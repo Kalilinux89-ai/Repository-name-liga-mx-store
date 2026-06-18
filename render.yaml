@@ -23,7 +23,7 @@ services:
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: FRONTEND_URL
-        value: https://liga-mx-store-frontend.onrender.com
+        value: https://repository-name-liga-mx-store.onrender.com
 
   - type: static
     name: liga-mx-store-frontend

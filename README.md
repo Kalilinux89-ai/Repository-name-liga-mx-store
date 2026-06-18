@@ -72,7 +72,7 @@ npm run dev
 Abrir:
 
 ```text
-https://liga-mx-store-frontend.onrender.com
+https://repository-name-liga-mx-store.onrender.com
 ```
 
 ## Usuario administrador
