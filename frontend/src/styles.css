@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111827;
+  background: #f6f7f4;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.pitch-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.jersey-shadow {
+  filter: drop-shadow(0 26px 24px rgba(0, 0, 0, 0.22));
+}
+
+.ticket-print {
+  background-image: radial-gradient(circle at 0 50%, transparent 12px, #fff 13px),
+    radial-gradient(circle at 100% 50%, transparent 12px, #fff 13px);
+}

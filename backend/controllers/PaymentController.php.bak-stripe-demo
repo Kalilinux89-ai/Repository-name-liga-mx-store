@@ -1,0 +1,117 @@
+<?php
+
+require_once __DIR__ . '/../core/Auth.php';
+require_once __DIR__ . '/../core/Request.php';
+
+function stripe_request(string $method, string $path, string $secretKey, array $params = []): array
+{
+    $url = 'https://api.stripe.com/v1' . $path;
+    $options = [
+        'http' => [
+            'method' => $method,
+            'header' => "Authorization: Bearer {$secretKey}\r\n",
+            'ignore_errors' => true,
+        ],
+    ];
+
+    if ($method === 'POST') {
+        $options['http']['header'] .= "Content-Type: application/x-www-form-urlencoded\r\n";
+        $options['http']['content'] = http_build_query($params);
+    }
+
+    $response = file_get_contents($url, false, stream_context_create($options));
+    if ($response === false) {
+        throw new RuntimeException('No se pudo conectar con Stripe.');
+    }
+
+    $data = json_decode($response, true);
+    if (!is_array($data)) {
+        throw new RuntimeException('Stripe respondió con un formato inválido.');
+    }
+
+    if (isset($data['error']['message'])) {
+        throw new RuntimeException($data['error']['message']);
+    }
+
+    return $data;
+}
+
+function create_payment(): void
+{
+    $user = current_user();
+    $stripeKey = trim((string) env_value('STRIPE_SECRET_KEY', ''));
+
+    if (!$stripeKey) {
+        fail('Falta configurar Stripe. Agrega STRIPE_SECRET_KEY en backend/.env para habilitar el pago.', 422);
+    }
+
+    $stmt = db()->prepare('SELECT c.*, p.nombre, p.precio FROM carrito c JOIN productos p ON p.id = c.producto_id WHERE c.usuario_id = ?');
+    $stmt->execute([$user['id']]);
+    $items = $stmt->fetchAll();
+
+    if (!$items) {
+        fail('El carrito está vacío', 422);
+    }
+
+    $frontendUrl = rtrim((string) env_value('FRONTEND_URL', 'http://localhost:5173'), '/');
+    $params = [
+        'mode' => 'payment',
+        'success_url' => $frontendUrl . '/carrito?stripe_session_id={CHECKOUT_SESSION_ID}',
+        'cancel_url' => $frontendUrl . '/carrito?stripe_cancel=1',
+        'client_reference_id' => (string) $user['id'],
+        'customer_email' => $user['email'],
+        'metadata' => [
+            'usuario_id' => (string) $user['id'],
+        ],
+    ];
+
+    foreach ($items as $index => $item) {
+        $params['line_items'][$index] = [
+            'quantity' => (int) $item['cantidad'],
+            'price_data' => [
+                'currency' => 'mxn',
+                'unit_amount' => (int) round(((float) $item['precio']) * 100),
+                'product_data' => [
+                    'name' => $item['nombre'] . ' - talla ' . $item['talla'],
+                ],
+            ],
+        ];
+    }
+
+    $session = stripe_request('POST', '/checkout/sessions', $stripeKey, $params);
+
+    json_response([
+        'mode' => 'stripe',
+        'session_id' => $session['id'],
+        'url' => $session['url'],
+    ]);
+}
+
+function verify_payment(): void
+{
+    $user = current_user();
+    $stripeKey = trim((string) env_value('STRIPE_SECRET_KEY', ''));
+    if (!$stripeKey) {
+        fail('Falta configurar Stripe. Agrega STRIPE_SECRET_KEY en backend/.env para habilitar el pago.', 422);
+    }
+
+    $sessionId = $_GET['session_id'] ?? '';
+    if (!is_string($sessionId) || !str_starts_with($sessionId, 'cs_')) {
+        fail('Sesión de Stripe inválida', 422);
+    }
+
+    $session = stripe_request('GET', '/checkout/sessions/' . rawurlencode($sessionId), $stripeKey);
+    if (($session['client_reference_id'] ?? '') !== (string) $user['id']) {
+        fail('La sesión de Stripe no pertenece a este usuario', 403);
+    }
+
+    if (($session['payment_status'] ?? '') !== 'paid') {
+        fail('El pago de Stripe aún no está confirmado', 422);
+    }
+
+    json_response([
+        'message' => 'Pago confirmado',
+        'session_id' => $session['id'],
+        'payment_status' => $session['payment_status'],
+    ]);
+}

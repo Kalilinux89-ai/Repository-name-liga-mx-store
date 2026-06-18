@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Camiseta Pumas estilo tienda online">
+  <defs>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f1df"/><stop offset="1" stop-color="#d8ceb1"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="34" stdDeviation="24" flood-color="#111827" flood-opacity=".22"/></filter>
+    <pattern id="knit" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 9h18M9 0v18" stroke="#0f172a" stroke-opacity=".05" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="900" height="1100" fill="#f8fafc"/>
+  <ellipse cx="450" cy="990" rx="255" ry="42" fill="#0f172a" opacity=".13"/>
+  <g filter="url(#shadow)">
+    <path d="M288 124h324l172 122-96 194-86-43v555c-84 54-220 70-304 0V397l-86 43-96-194 172-122z" fill="url(#cream)"/>
+    <path d="M300 124h300l-42 80H342zM213 243l79-58 45 82-82 139zM687 243l-79-58-45 82 82 139z" fill="#0b1f53"/>
+    <path d="M386 126c31 45 97 45 128 0l-23 88h-82z" fill="#f6e58d"/>
+    <circle cx="450" cy="500" r="142" fill="#0b1f53"/>
+    <path d="M363 512c31-84 143-84 174 0-18-20-45-31-87-31s-69 11-87 31z" fill="#c7a646"/>
+    <path d="M390 559h120l-60 66zM407 439l43-40 43 40-43 22z" fill="#c7a646"/>
+    <path d="M288 124h324l172 122-96 194-86-43v555c-84 54-220 70-304 0V397l-86 43-96-194 172-122z" fill="url(#knit)"/>
+    <path d="M310 161c43 50 237 50 280 0M300 934c78 38 222 38 300 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7"/>
+  </g>
+</svg>
