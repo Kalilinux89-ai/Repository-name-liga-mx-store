@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ nombre: '', email: '', password: '', telefono: '', direccion: '' });
+  const [form, setForm] = useState({ nombre: '', correo: '', password: '', telefono: '', direccion: '' });
   const [error, setError] = useState('');
 
   async function submit(event) {
@@ -25,7 +25,7 @@ export default function Register() {
         {error && <p className="mt-4 rounded-md bg-red-50 p-3 text-sm font-bold text-red-700">{error}</p>}
         {[
           ['nombre', 'Nombre completo'],
-          ['email', 'Correo'],
+          ['correo', 'Correo'],
           ['telefono', 'Teléfono'],
           ['direccion', 'Dirección'],
         ].map(([key, label]) => (
