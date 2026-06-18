@@ -73,7 +73,7 @@ function create_order(): void
             $total += (float) $item['precio'] * (int) $item['cantidad'];
         }
 
-        $pdo->prepare('INSERT INTO pedidos (usuario_id, total, estado, metodo_pago) VALUES (?, ?, "pagado", ?)')
+        $pdo->prepare("INSERT INTO pedidos (usuario_id, total, estado, metodo_pago) VALUES (?, ?, 'pagado', ?)")
             ->execute([$user['id'], $total, $data['metodo_pago'] ?? 'simulado']);
         $pedidoId = (int) $pdo->lastInsertId();
 
