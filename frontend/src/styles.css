@@ -24,6 +24,7 @@ body {
 }
 
 .ticket-print {
-  background-image: radial-gradient(circle at 0 50%, transparent 12px, #fff 13px),
-    radial-gradient(circle at 100% 50%, transparent 12px, #fff 13px);
+
+  background-image:text-rose-500;
+  background-clip: text;      
 }
